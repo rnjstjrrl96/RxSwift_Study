@@ -19,6 +19,7 @@ let blueHeart = "💙"
 
 // Observable이 방출하는 항목을 Inner Observable을 통해서 평탄화하는 작업?
 Observable.from([redCircle, greenCircle, blueCircle])
+// Inner 옵저버블을 방출
     .flatMap { circle -> Observable<String> in
         switch circle {
         case redCircle:
@@ -34,5 +35,5 @@ Observable.from([redCircle, greenCircle, blueCircle])
             return Observable.just("")
         }
     }
-    .subscribe { print($0) }
+    .subscribe { print($0) }  // 하나의 result 옵저저블로 방출
     .disposed(by: disposeBag)
